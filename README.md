@@ -1,6 +1,7 @@
 ﻿# ClipboardSync Windows 客户端
 
 ClipboardSync 是一个 Windows 剪切板同步客户端，可将本机剪切板内容同步到云端，也可以从云端获取剪切板内容写入本机。适合在 Windows 电脑、Android 手机等多设备之间同步文本和图片剪切板。
+需要配合项目https://github.com/zhaoruoxicat/PHPclipboard和项目https://github.com/zhaoruoxicat/Clipboard-Android（可选）使用
 
 ## 功能特性
 
