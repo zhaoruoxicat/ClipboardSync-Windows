@@ -1,0 +1,60 @@
+{
+    "name":  "windows-client",
+    "version":  "1.0.0",
+    "description":  "Windows clipboard sync client",
+    "main":  "src/electron-main.cjs",
+    "scripts":  {
+                    "test":  "echo \"Error: no test specified\" \u0026\u0026 exit 1",
+                    "start":  "set \"ELECTRON_RUN_AS_NODE=\"\u0026\u0026 electron .",
+                    "dev":  "set \"ELECTRON_RUN_AS_NODE=\"\u0026\u0026 electron . --inspect",
+                    "check":  "node --check src/index.js \u0026\u0026 node --check src/config.js \u0026\u0026 node --check src/api.js \u0026\u0026 node --check src/clipboard.js \u0026\u0026 node --check src/sync-engine.js \u0026\u0026 node --check src/logger.js \u0026\u0026 node --check src/electron-main.cjs \u0026\u0026 node --check src/preload.cjs",
+                    "cli":  "node src/index.js",
+                    "dist":  "electron-builder --win nsis",
+                    "pack":  "electron-builder --dir"
+                },
+    "keywords":  [
+
+                 ],
+    "author":  "ClipboardSync",
+    "license":  "ISC",
+    "type":  "module",
+    "dependencies":  {
+                         "clipboardy":  "^5.3.1",
+                         "undici":  "^8.3.0"
+                     },
+    "devDependencies":  {
+                            "electron":  "^42.1.0",
+                            "electron-builder":  "^26.8.1"
+                        },
+    "build":  {
+                  "appId":  "com.lyx.copy.windows",
+                  "productName":  "ClipboardSync",
+                  "artifactName":  "${productName}-${version}-${arch}.${ext}",
+                  "directories":  {
+                                      "output":  "release"
+                                  },
+                  "files":  [
+                                "src/**/*",
+                                "assets/**/*",
+                                "package.json",
+                                "node_modules/**/*"
+                            ],
+                  "asar":  true,
+                  "win":  {
+                              "target":  [
+                                             "nsis"
+                                         ],
+                              "icon":  "assets/icon.ico",
+                              "signAndEditExecutable":  false
+                          },
+                  "nsis":  {
+                               "oneClick":  false,
+                               "perMachine":  false,
+                               "allowToChangeInstallationDirectory":  true,
+                               "createDesktopShortcut":  true,
+                               "createStartMenuShortcut":  true,
+                               "shortcutName":  "ClipboardSync"
+                           },
+                  "forceCodeSigning":  false
+              }
+}

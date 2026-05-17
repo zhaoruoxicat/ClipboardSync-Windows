@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>剪切板同步设置</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div>
+          <h1>剪切板同步</h1>
+          <p id="statusText">正在加载配置...</p>
+        </div>
+        <span id="runningBadge" class="badge">未运行</span>
+      </header>
+
+      <form id="settingsForm" class="panel">
+        <label>
+          <span>服务器地址</span>
+          <input id="serverUrl" name="serverUrl" type="url" placeholder="https://example.com" required />
+        </label>
+
+        <label>
+          <span>API Token</span>
+          <input id="apiToken" name="apiToken" type="password" placeholder="输入 API Token" required />
+        </label>
+
+        <label>
+          <span>获取云剪切板频率（秒）</span>
+          <input id="pollIntervalSeconds" name="pollIntervalSeconds" type="number" min="5" max="3600" step="1" />
+        </label>
+
+        <label>
+          <span>代理模式</span>
+          <select id="proxyMode" name="proxyMode">
+            <option value="none">不使用代理</option>
+            <option value="manual">手动设置代理服务器</option>
+            <option value="system">使用系统代理</option>
+          </select>
+        </label>
+
+        <label id="proxyUrlRow">
+          <span>代理服务器</span>
+          <input id="proxyUrl" name="proxyUrl" type="text" placeholder="http://127.0.0.1:7890 或 127.0.0.1:7890" />
+        </label>
+
+        <div class="checks">
+          <label class="check">
+            <input id="autoUpload" name="autoUpload" type="checkbox" />
+            <span>自动上传本机剪切板变化</span>
+          </label>
+          <label class="check">
+            <input id="autoDownload" name="autoDownload" type="checkbox" />
+            <span>自动获取云剪切板</span>
+          </label>
+          <label class="check">
+            <input id="autoStart" name="autoStart" type="checkbox" />
+            <span>开机自动启动</span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit">保存设置</button>
+          <button id="openServer" type="button" class="secondary">打开</button>
+          <button id="testConnection" type="button" class="secondary wide">测试连接</button>
+        </div>
+      </form>
+
+      <section class="panel compact">
+        <div class="quick-actions">
+          <button id="uploadNow" type="button" class="secondary">本机剪切板同步到云</button>
+          <button id="downloadNow" type="button" class="secondary">获取云剪切板写入本机</button>
+        </div>
+        <p id="message" class="message"></p>
+      </section>
+    </main>
+
+    <script src="settings.js"></script>
+  </body>
+</html>
+
+
+
